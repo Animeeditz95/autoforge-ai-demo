@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoForge AI • Automations + Chatbots</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap');
+        
+        :root {
+            --primary: #00f5ff;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+        }
+
+        .node {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .node:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgb(0 245 255 / 0.2);
+        }
+
+        .flow-line {
+            stroke: #00f5ff;
+            stroke-dasharray: 8 4;
+            animation: dash 2s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -24;
+            }
+        }
+
+        .chat-bubble {
+            max-width: 80%;
+            animation: bubblePop 0.3s ease;
+        }
+
+        @keyframes bubblePop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .workspace {
+            background: 
+                linear-gradient(#1f2937 1px, transparent 1px),
+                linear-gradient(90deg, #1f2937 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-cyan-500 rounded-2xl flex items-center justify-center text-2xl shadow-[0_0_30px_#22d3ee]">
+                    ⚡
+                </div>
+                <div>
+                    <span class="logo-font text-3xl font-semibold tracking-tighter text-white">AutoForge</span>
+                    <span class="text-cyan-400 text-xs tracking-[3px] font-mono">AI</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#builder" onclick="switchTab(0)" class="hover:text-cyan-400 transition-colors">Automations</a>
+                <a href="#chatbots" onclick="switchTab(1)" class="hover:text-cyan-400 transition-colors">Chatbots</a>
+                <a href="#explore" class="hover:text-cyan-400 transition-colors">Explore Templates</a>
+                <a href="#" class="hover:text-cyan-400 transition-colors">Pricing</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="showLoginModal()" 
+                        class="px-6 py-2.5 text-sm font-medium hover:bg-zinc-900 border border-zinc-700 rounded-2xl transition-all">
+                    Log in
+                </button>
+                <button onclick="showNewModal()" 
+                        class="px-8 py-2.5 text-sm font-semibold bg-cyan-500 hover:bg-cyan-400 text-black rounded-2xl transition-all shadow-[0_0_20px_#22d3ee]">
+                    Start Forging Free
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg pt-32 pb-20 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Left -->
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 bg-zinc-900 border border-cyan-500/30 text-cyan-400 text-xs font-mono px-6 py-2 rounded-3xl">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-400"></span>
+                        </span>
+                        NEW: AI Agent Builder 2026
+                    </div>
+                    
+                    <h1 class="text-7xl font-bold tracking-tighter leading-none logo-font">
+                        Automations.<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400">Chatbots.</span><br>
+                        Built in seconds.
+                    </h1>
+                    
+                    <p class="text-xl text-zinc-400 max-w-lg">
+                        No-code AI workflows that connect anything. 
+                        Intelligent chatbots that remember your business. 
+                        All in one insanely powerful platform.
+                    </p>
+                    
+                    <div class="flex items-center gap-4">
+                        <button onclick="document.getElementById('builder-section').scrollIntoView({ behavior: 'smooth' })" 
+                                class="px-10 py-6 text-lg font-semibold bg-white text-black rounded-3xl hover:scale-105 transition-all shadow-2xl shadow-cyan-500/50 flex items-center gap-3">
+                            <i class="fas fa-bolt"></i>
+                            OPEN THE FORGE
+                        </button>
+                        <button onclick="watchDemo()" 
+                                class="px-8 py-6 text-lg font-medium border border-white/30 hover:bg-white/10 rounded-3xl transition-all flex items-center gap-3">
+                            <i class="fas fa-play"></i>
+                            Watch 42s demo
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-8 text-sm text-zinc-400">
+                        <div class="flex items-center gap-2">
+                            <span class="text-emerald-400">✓</span> 10,000+ automations running
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-emerald-400">✓</span> GPT-4o + Claude 3.7 powered
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Floating preview -->
+                <div class="relative">
+                    <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-6 shadow-2xl">
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                <div class="w-3 h-3 bg-emerald-500 rounded-full"></div>
+                            </div>
+                            <div class="text-xs font-mono text-cyan-400">live preview</div>
+                        </div>
+                        
+                        <!-- Mini workflow -->
+                        <div class="bg-zinc-950 rounded-2xl p-5 space-y-4">
+                            <div class="flex gap-4 items-center">
+                                <div class="w-8 h-8 bg-orange-500 rounded-xl flex items-center justify-center text-sm">📧</div>
+                                <div>
+                                    <div class="text-xs text-zinc-400">Trigger</div>
+                                    <div class="font-medium">New email from customer</div>
+                                </div>
+                            </div>
+                            <div class="h-px bg-zinc-700"></div>
+                            <div class="flex gap-4 items-center">
+                                <div class="w-8 h-8 bg-purple-500 rounded-xl flex items-center justify-center text-sm">🧠</div>
+                                <div>
+                                    <div class="text-xs text-zinc-400">AI Step</div>
+                                    <div class="font-medium">Classify sentiment &amp; extract info</div>
+                                </div>
+                            </div>
+                            <div class="h-px bg-zinc-700"></div>
+                            <div class="flex gap-4 items-center">
+                                <div class="w-8 h-8 bg-cyan-500 rounded-xl flex items-center justify-center text-sm">💬</div>
+                                <div>
+                                    <div class="text-xs text-zinc-400">Action + Chatbot</div>
+                                    <div class="font-medium">Reply via smart chatbot</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 text-center text-[10px] font-mono text-zinc-500 flex items-center justify-center gap-2">
+                            <div class="w-2 h-px bg-zinc-500 flex-1"></div>
+                            RUNNING LIVE
+                            <div class="w-2 h-px bg-zinc-500 flex-1"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating badge -->
+                    <div class="absolute -top-6 -right-6 bg-black border border-cyan-400 text-cyan-400 text-xs px-5 py-2 rounded-2xl shadow-xl flex items-center gap-2">
+                        <i class="fas fa-robot"></i>
+                        <span>AI just saved 14 minutes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center gap-2 text-xs text-zinc-500">
+            <div class="animate-bounce">↓</div>
+            <span>SCROLL FOR THE FORGE</span>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE SECTION -->
+    <section id="builder-section" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="flex items-center justify-between mb-10">
+            <div>
+                <h2 class="text-5xl font-bold tracking-tight logo-font">The Forge</h2>
+                <p class="text-zinc-400">Build automations or chatbots — instantly</p>
+            </div>
+            
+            <!-- TABS -->
+            <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-1 inline-flex">
+                <button onclick="switchTab(0)" id="tab-0"
+                        class="tab-btn px-10 py-4 rounded-3xl font-semibold transition-all active">
+                    ⚡ Automations
+                </button>
+                <button onclick="switchTab(1)" id="tab-1"
+                        class="tab-btn px-10 py-4 rounded-3xl font-semibold transition-all">
+                    💬 Chatbots
+                </button>
+            </div>
+        </div>
+
+        <!-- AUTOMATION BUILDER -->
+        <div id="automation-tab" class="tab-content">
+            <div class="grid grid-cols-12 gap-8">
+                <!-- Sidebar: Blocks -->
+                <div class="col-span-12 lg:col-span-3 bg-zinc-900 border border-zinc-700 rounded-3xl p-6 h-fit">
+                    <div class="text-xs uppercase tracking-widest text-zinc-400 mb-4 font-mono">Available Nodes</div>
+                    
+                    <div class="space-y-3">
+                        <!-- Trigger -->
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="trigger" 
+                             class="node bg-zinc-800 border border-orange-400 p-4 rounded-2xl cursor-grab flex items-center gap-4">
+                            <div class="w-10 h-10 bg-orange-500 rounded-2xl flex items-center justify-center text-2xl">📥</div>
+                            <div>
+                                <div class="font-semibold text-sm">Trigger</div>
+                                <div class="text-xs text-zinc-400">Email • Webhook • Schedule</div>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Step -->
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="ai" 
+                             class="node bg-zinc-800 border border-purple-400 p-4 rounded-2xl cursor-grab flex items-center gap-4">
+                            <div class="w-10 h-10 bg-purple-500 rounded-2xl flex items-center justify-center text-2xl">🧠</div>
+                            <div>
+                                <div class="font-semibold text-sm">AI Agent</div>
+                                <div class="text-xs text-zinc-400">Classify • Summarize • Decide</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action -->
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="action" 
+                             class="node bg-zinc-800 border border-cyan-400 p-4 rounded-2xl cursor-grab flex items-center gap-4">
+                            <div class="w-10 h-10 bg-cyan-500 rounded-2xl flex items-center justify-center text-2xl">🚀</div>
+                            <div>
+                                <div class="font-semibold text-sm">Action</div>
+                                <div class="text-xs text-zinc-400">Slack • Gmail • Notion</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Chatbot Node -->
+                        <div draggable="true" ondragstart="dragStart(event)" data-type="chatbot" 
+                             class="node bg-zinc-800 border border-pink-400 p-4 rounded-2xl cursor-grab flex items-center gap-4">
+                            <div class="w-10 h-10 bg-pink-500 rounded-2xl flex items-center justify-center text-2xl">💬</div>
+                            <div>
+                                <div class="font-semibold text-sm">Chatbot Reply</div>
+                                <div class="text-xs text-zinc-400">Hand off to your bot</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="suggestWithAI()" 
+                            class="mt-10 w-full py-6 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-3xl font-bold text-black flex items-center justify-center gap-3 hover:scale-105 transition-all">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        ASK AI TO BUILD WORKFLOW
+                    </button>
+                </div>
+                
+                <!-- WORKSPACE -->
+                <div class="col-span-12 lg:col-span-9">
+                    <div id="workspace" 
+                         class="workspace border-2 border-dashed border-zinc-600 rounded-3xl h-96 relative p-8 overflow-auto"
+                         ondrop="drop(event)" ondragover="allowDrop(event)">
+                        
+                        <!-- Default empty state -->
+                        <div id="empty-state" class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                            <div class="text-6xl mb-6 opacity-30">⚡</div>
+                            <div class="text-2xl font-medium text-zinc-400">Drop nodes here</div>
+                            <div class="text-sm text-zinc-500 mt-2">or click "Add First Step" below</div>
+                        </div>
+                        
+                        <!-- Flow container -->
+                        <div id="flow-container" class="space-y-8 relative"></div>
+                    </div>
+                    
+                    <!-- Bottom toolbar -->
+                    <div class="flex gap-4 mt-6">
+                        <button onclick="addRandomStep()" 
+                                class="flex-1 py-5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 rounded-3xl font-medium transition-all">
+                            + Add Step
+                        </button>
+                        <button onclick="runAutomation()" 
+                                class="flex-1 py-5 bg-emerald-500 hover:bg-emerald-400 text-black rounded-3xl font-bold transition-all flex items-center justify-center gap-3">
+                            <i class="fas fa-play"></i>
+                            RUN AUTOMATION
+                        </button>
+                        <button onclick="clearFlow()" 
+                                class="px-8 py-5 bg-zinc-800 hover:bg-red-900/30 border border-zinc-600 rounded-3xl">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHATBOT BUILDER -->
+        <div id="chatbot-tab" class="tab-content hidden">
+            <div class="grid grid-cols-12 gap-8">
+                <!-- Config -->
+                <div class="col-span-12 lg:col-span-5 bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+                    <h3 class="text-2xl font-semibold mb-6">Build Your AI Chatbot</h3>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <label class="text-xs font-mono text-zinc-400">BOT NAME</label>
+                            <input id="bot-name" type="text" value="SupportForge" 
+                                   class="w-full bg-zinc-800 border border-zinc-700 focus:border-cyan-400 rounded-2xl px-6 py-4 text-lg outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="text-xs font-mono text-zinc-400">PERSONALITY</label>
+                            <select id="bot-personality" class="w-full bg-zinc-800 border border-zinc-700 focus:border-cyan-400 rounded-2xl px-6 py-4 text-lg outline-none">
+                                <option>Helpful &amp; Professional</option>
+                                <option>Witty Sales Agent</option>
+                                <option>Tech Support Guru</option>
+                                <option>Friendly Knowledge Base</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="text-xs font-mono text-zinc-400">KNOWLEDGE BASE (paste text or URL)</label>
+                            <textarea id="knowledge" rows="4" 
+                                      class="w-full bg-zinc-800 border border-zinc-700 focus:border-cyan-400 rounded-2xl px-6 py-4 resize-none">Our product is AutoForge AI. We help teams build automations and chatbots 10x faster. Pricing starts at $29/month.</textarea>
+                        </div>
+                        
+                        <button onclick="deployChatbot()" 
+                                class="w-full py-7 bg-white text-black font-bold rounded-3xl text-lg hover:bg-cyan-300 transition-all">
+                            DEPLOY CHATBOT LIVE
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Live Preview Chat -->
+                <div class="col-span-12 lg:col-span-7 bg-zinc-900 border border-zinc-700 rounded-3xl overflow-hidden">
+                    <div class="bg-zinc-800 px-6 py-4 flex items-center justify-between border-b border-zinc-700">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 bg-gradient-to-br from-pink-400 to-cyan-400 rounded-2xl flex items-center justify-center text-xl">💬</div>
+                            <div>
+                                <div id="preview-bot-name" class="font-semibold">SupportForge</div>
+                                <div class="text-xs text-emerald-400">● Online • powered by Grok-4</div>
+                            </div>
+                        </div>
+                        <div class="text-xs font-mono bg-black px-4 py-1 rounded-3xl">PREVIEW</div>
+                    </div>
+                    
+                    <!-- Chat messages -->
+                    <div id="chat-window" class="h-96 p-6 overflow-y-auto space-y-6 bg-zinc-950">
+                        <!-- Messages added by JS -->
+                    </div>
+                    
+                    <!-- Input -->
+                    <div class="p-4 border-t border-zinc-700 bg-zinc-900 flex gap-3">
+                        <input id="chat-input" type="text" placeholder="Ask me anything..." 
+                               class="flex-1 bg-zinc-800 border border-zinc-700 focus:border-white rounded-3xl px-7 py-4 outline-none"
+                               onkeydown="if(event.key === 'Enter') sendChatMessage()">
+                        <button onclick="sendChatMessage()" 
+                                class="w-12 h-12 bg-cyan-500 rounded-3xl flex items-center justify-center text-black">
+                            <i class="fas fa-arrow-up"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK TEMPLATES -->
+    <section id="explore" class="bg-black py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="px-5 py-2 bg-zinc-900 rounded-3xl text-xs font-mono">TEMPLATES</span>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Templates (clickable) -->
+                <div onclick="loadTemplate(0)" class="group bg-zinc-900 hover:bg-zinc-800 border border-transparent hover:border-cyan-400 transition-all rounded-3xl p-6 cursor-pointer">
+                    <div class="text-4xl mb-4">📨</div>
+                    <div class="font-semibold">Email → Slack → AI Reply</div>
+                    <div class="text-xs text-zinc-400 mt-1">Lead qualification bot</div>
+                </div>
+                <div onclick="loadTemplate(1)" class="group bg-zinc-900 hover:bg-zinc-800 border border-transparent hover:border-cyan-400 transition-all rounded-3xl p-6 cursor-pointer">
+                    <div class="text-4xl mb-4">📅</div>
+                    <div class="font-semibold">Calendar → Notion → Reminder</div>
+                    <div class="text-xs text-zinc-400 mt-1">Meeting summarizer</div>
+                </div>
+                <div onclick="loadTemplate(2)" class="group bg-zinc-900 hover:bg-zinc-800 border border-transparent hover:border-cyan-400 transition-all rounded-3xl p-6 cursor-pointer">
+                    <div class="text-4xl mb-4">🛒</div>
+                    <div class="font-semibold">Shopify Order → AI Chatbot</div>
+                    <div class="text-xs text-zinc-400 mt-1">Post-purchase support</div>
+                </div>
+                <div onclick="loadTemplate(3)" class="group bg-zinc-900 hover:bg-zinc-800 border border-transparent hover:border-cyan-400 transition-all rounded-3xl p-6 cursor-pointer">
+                    <div class="text-4xl mb-4">📊</div>
+                    <div class="font-semibold">Twitter Mention → Auto Reply Bot</div>
+                    <div class="text-xs text-zinc-400 mt-1">Social engagement</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 border-t border-zinc-800 py-16">
+        <div class="max-w-7xl mx-auto px-6 text-center text-xs text-zinc-500">
+            AutoForge AI — Demo version built live by Grok • 
+            Copy this entire page into <code>index.html</code> and open it • 
+            Want me to add real backend, user accounts, or connect to actual APIs? Just say the word and we'll iterate!
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div onclick="if(event.target.id==='modal-bg') this.style.display='none'" id="modal-bg"
+         class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[999]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-zinc-900 rounded-3xl max-w-lg w-full mx-4 overflow-hidden">
+            <!-- Dynamic modal content injected by JS -->
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script init
+        function initTailwind() {
+            // Already loaded via CDN
+        }
+        
+        let currentTab = 0;
+        
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach((b, i) => {
+                if (i === tab) {
+                    b.classList.add('bg-zinc-800', 'shadow-inner', 'active');
+                } else {
+                    b.classList.remove('bg-zinc-800', 'shadow-inner', 'active');
+                }
+            });
+            
+            document.getElementById('automation-tab').classList.toggle('hidden', tab !== 0);
+            document.getElementById('chatbot-tab').classList.toggle('hidden', tab !== 1);
+        }
+        
+        // Drag & Drop for automation builder
+        function dragStart(e) {
+            e.dataTransfer.setData("type", e.target.getAttribute("data-type"));
+        }
+        
+        function allowDrop(e) {
+            e.preventDefault();
+        }
+        
+        function drop(e) {
+            e.preventDefault();
+            const type = e.dataTransfer.getData("type");
+            addStepToFlow(type);
+        }
+        
+        let stepCounter = 0;
+        
+        function addStepToFlow(type) {
+            const container = document.getElementById('flow-container');
+            const empty = document.getElementById('empty-state');
+            empty.style.display = 'none';
+            
+            stepCounter++;
+            
+            let emoji = '⚡';
+            let label = 'New Step';
+            let color = 'zinc';
+            
+            if (type === 'trigger') {
+                emoji = '📥';
+                label = 'Trigger';
+                color = 'orange';
+            } else if (type === 'ai') {
+                emoji = '🧠';
+                label = 'AI Agent';
+                color = 'purple';
+            } else if (type === 'action') {
+                emoji = '🚀';
+                label = 'Action';
+                color = 'cyan';
+            } else if (type === 'chatbot') {
+                emoji = '💬';
+                label = 'Chatbot';
+                color = 'pink';
+            }
+            
+            const nodeHTML = `
+                <div class="node flex items-center gap-6 bg-zinc-800 border border-${color}-400 rounded-3xl p-6 group" id="step-${stepCounter}">
+                    <div class="w-14 h-14 bg-${color}-500 rounded-2xl flex items-center justify-center text-3xl shadow-inner">${emoji}</div>
+                    <div class="flex-1">
+                        <div class="text-sm font-medium">${label}</div>
+                        <div class="text-xs text-zinc-400">Step ${stepCounter} • Configurable</div>
+                    </div>
+                    <button onclick="deleteStep(${stepCounter})" 
+                            class="opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-500 transition-all">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            container.innerHTML += nodeHTML;
+            
+            // Add connecting line between steps
+            if (container.children.length > 1) {
+                const line = document.createElement('div');
+                line.className = 'flex justify-center my-2';
+                line.innerHTML = `<svg width="40" height="30" class="text-cyan-400"><line x1="20" y1="0" x2="20" y2="30" stroke="currentColor" stroke-width="3" stroke-dasharray="4 4" class="flow-line"/></svg>`;
+                container.insertBefore(line, container.lastElementChild);
+            }
+        }
+        
+        function deleteStep(id) {
+            const step = document.getElementById(`step-${id}`);
+            if (step) step.remove();
+            
+            // If no steps left, show empty state
+            if (document.getElementById('flow-container').children.length === 0) {
+                document.getElementById('empty-state').style.display = 'flex';
+            }
+        }
+        
+        function addRandomStep() {
+            const types = ['trigger','ai','action','chatbot'];
+            const randomType = types[Math.floor(Math.random()*types.length)];
+            addStepToFlow(randomType);
+        }
+        
+        function clearFlow() {
+            document.getElementById('flow-container').innerHTML = '';
+            document.getElementById('empty-state').style.display = 'flex';
+            stepCounter = 0;
+        }
+        
+        function runAutomation() {
+            const btns = document.querySelectorAll('#workspace button');
+            const runBtn = Array.from(btns).find(b => b.textContent.includes('RUN'));
+            
+            if (runBtn) {
+                const original = runBtn.innerHTML;
+                runBtn.innerHTML = `<i class="fas fa-spinner animate-spin"></i> EXECUTING...`;
+                runBtn.disabled = true;
+                
+                setTimeout(() => {
+                    runBtn.innerHTML = `✅ DONE! (saved 23 minutes)`;
+                    runBtn.classList.add('!bg-emerald-400');
+                    
+                    setTimeout(() => {
+                        alert("🎉 Automation executed successfully!\n\nAI handled 3 decisions automatically.");
+                        runBtn.innerHTML = original;
+                        runBtn.classList.remove('!bg-emerald-400');
+                        runBtn.disabled = false;
+                    }, 1800);
+                }, 2100);
+            }
+        }
+        
+        // Chatbot preview
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const chatWindow = document.getElementById('chat-window');
+            
+            // User message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'flex justify-end';
+            userDiv.innerHTML = `
+                <div class="chat-bubble bg-cyan-600 text-white px-6 py-4 rounded-3xl rounded-tr-none">
+                    ${message}
+                </div>
+            `;
+            chatWindow.appendChild(userDiv);
+            
+            // Scroll
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+            
+            input.value = '';
+            
+            // Simulate AI reply
+            setTimeout(() => {
+                const replies = [
+                    "Got it! I've created that automation for you.",
+                    "Your chatbot is now handling customer inquiries 24/7.",
+                    "Would you like me to connect this to your Slack workspace?",
+                    "Nice one! The AI agent just classified the sentiment as positive."
+                ];
+                const randomReply = replies[Math.floor(Math.random()*replies.length)];
+                
+                const aiDiv = document.createElement('div');
+                aiDiv.className = 'flex justify-start';
+                aiDiv.innerHTML = `
+                    <div class="chat-bubble bg-zinc-800 px-6 py-4 rounded-3xl rounded-tl-none">
+                        ${randomReply}
+                    </div>
+                `;
+                chatWindow.appendChild(aiDiv);
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }, 800);
+        }
+        
+        function deployChatbot() {
+            const name = document.getElementById('bot-name').value || "SupportForge";
+            document.getElementById('preview-bot-name').textContent = name;
+            
+            alert(`🚀 Chatbot "${name}" deployed!\n\nShareable link created (demo mode).`);
+            
+            // Add a welcome message if chat is empty
+            const chat = document.getElementById('chat-window');
+            if (chat.children.length === 0) {
+                const welcome = document.createElement('div');
+                welcome.className = 'flex justify-start';
+                welcome.innerHTML = `<div class="chat-bubble bg-zinc-800 px-6 py-4 rounded-3xl rounded-tl-none">Hi! I'm ${name}. How can I help you today?</div>`;
+                chat.appendChild(welcome);
+            }
+        }
+        
+        function suggestWithAI() {
+            switchTab(0); // make sure we're on automation tab
+            alert("🧠 AI Assistant activated!\n\nSuggested workflow:\n1. New Stripe payment\n2. AI analyze customer tier\n3. Send personalized thank-you via chatbot\n\nDropping the nodes now...");
+            
+            // Auto-add some steps
+            setTimeout(() => {
+                addStepToFlow('trigger');
+                setTimeout(() => addStepToFlow('ai'), 400);
+                setTimeout(() => addStepToFlow('chatbot'), 800);
+            }, 600);
+        }
+        
+        function loadTemplate(n) {
+            clearFlow();
+            switchTab(0);
+            
+            const messages = [
+                "Email → Slack → AI Reply",
+                "Calendar → Notion",
+                "Shopify → Chatbot",
+                "Twitter Mention"
+            ];
+            
+            alert(`✅ Template loaded: ${messages[n]}\n\nNodes added to workspace.`);
+            
+            // Add example nodes
+            setTimeout(() => { addStepToFlow('trigger'); }, 200);
+            setTimeout(() => { addStepToFlow('ai'); }, 500);
+            setTimeout(() => { addStepToFlow('chatbot'); }, 900);
+        }
+        
+        function showNewModal() {
+            const modalHTML = `
+                <div class="p-8">
+                    <h3 class="text-3xl font-bold mb-2">Create New Forge</h3>
+                    <p class="text-zinc-400 mb-8">What would you like to build first?</p>
+                    
+                    <div onclick="createNewProject('automation');" class="cursor-pointer bg-zinc-800 hover:bg-zinc-700 border border-orange-400 p-6 rounded-3xl mb-4 flex gap-6 items-center">
+                        <div class="text-5xl">⚡</div>
+                        <div>
+                            <div class="font-semibold text-xl">New Automation</div>
+                            <div class="text-sm text-zinc-400">Connect apps • AI decisions</div>
+                        </div>
+                    </div>
+                    
+                    <div onclick="createNewProject('chatbot');" class="cursor-pointer bg-zinc-800 hover:bg-zinc-700 border border-pink-400 p-6 rounded-3xl flex gap-6 items-center">
+                        <div class="text-5xl">💬</div>
+                        <div>
+                            <div class="font-semibold text-xl">New AI Chatbot</div>
+                            <div class="text-sm text-zinc-400">Trained on your data</div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="closeModal()" class="mt-8 w-full text-zinc-400 hover:text-white py-4">Cancel</button>
+                </div>
+            `;
+            showModal(modalHTML);
+        }
+        
+        function showLoginModal() {
+            const modalHTML = `
+                <div class="p-10 text-center">
+                    <div class="text-6xl mb-6">🔑</div>
+                    <h3 class="text-3xl font-bold">Welcome back!</h3>
+                    <p class="mt-2 text-zinc-400">Demo mode — no real login needed</p>
+                    
+                    <button onclick="closeModal()" 
+                            class="mt-10 block w-full py-6 bg-white text-black font-bold rounded-3xl">
+                        Continue as Demo User
+                    </button>
+                    
+                    <div class="text-xs text-zinc-500 mt-8">Real auth coming in v2 (Grok can add Supabase if you want)</div>
+                </div>
+            `;
+            showModal(modalHTML);
+        }
+        
+        function createNewProject(type) {
+            closeModal();
+            if (type === 'automation') {
+                switchTab(0);
+                document.getElementById('builder-section').scrollIntoView({behavior:'smooth'});
+                setTimeout(() => addRandomStep(), 600);
+            } else {
+                switchTab(1);
+                document.getElementById('builder-section').scrollIntoView({behavior:'smooth'});
+            }
+        }
+        
+        function showModal(html) {
+            const modalBg = document.getElementById('modal-bg');
+            modalBg.querySelector('div').innerHTML = html;
+            modalBg.style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('modal-bg').style.display = 'none';
+        }
+        
+        function watchDemo() {
+            alert("📹 Demo video would play here!\n\n(In real version this would embed a 42-second loom of a full automation being built with voice commands.)");
+        }
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.metaKey && e.key === 'k') {
+                e.preventDefault();
+                alert("⌘K Command palette opened (demo)\nTry: 'create automation', 'deploy chatbot'");
+            }
+        });
+        
+        // Boot the app
+        window.onload = function() {
+            initTailwind();
+            switchTab(0);
+            
+            // Seed a tiny demo flow
+            setTimeout(() => {
+                document.getElementById('empty-state').style.display = 'none';
+                addStepToFlow('trigger');
+                setTimeout(() => addStepToFlow('ai'), 300);
+            }, 1200);
+            
+            // Auto-focus chat input when chatbot tab is active
+            const chatInput = document.getElementById('chat-input');
+            chatInput.addEventListener('focus', () => {
+                if (currentTab === 1) chatInput.placeholder = "Ask your new bot anything...";
+            });
+            
+            console.log('%c✅ AutoForge AI demo ready! Built live by Grok.', 'color:#22d3ee; font-family:monospace');
+        };
+    </script>
+</body>
+</html>
